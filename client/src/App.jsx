@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Login from './pages/Login';
+import Categories from './pages/Categories';
 import Staff from './pages/Staff';
 
 function AppLayout() {
@@ -92,6 +93,7 @@ function AppRoutes() {
               />
             }
           />
+          <Route path="categories" element={<Categories />} />
 
           <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
             <Route path="dashboard" element={<Dashboard />} />
