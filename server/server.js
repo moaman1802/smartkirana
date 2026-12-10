@@ -1,0 +1,37 @@
+require('dotenv').config();
+
+const cors = require('cors');
+const express = require('express');
+const connectDB = require('./config/db');
+const { notFound, errorHandler } = require('./middleware/errorMiddleware');
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+// Middleware
+app.use(cors());
+app.use(express.json());
+
+// Test route (Standard Response Format)
+app.get('/api/health', (req, res) => {
+  res.status(200).json({ 
+    success: true, 
+    message: 'Server is healthy', 
+    data: { status: 'ok' } 
+  });
+});
+
+// --- Error Handling Middleware ---
+// Agar koi route match nahi hua (404)
+app.use(notFound);
+// Global Error Handler
+app.use(errorHandler);
+
+const startServer = async () => {
+  await connectDB();
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+};
+
+startServer();
