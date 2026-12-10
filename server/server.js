@@ -4,6 +4,9 @@ const cors = require('cors');
 const express = require('express');
 const connectDB = require('./config/db');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
+const seedAdmin = require('./utils/seedAdmin');
+const authRoutes = require('./routes/authRoutes');
+const userRoutes = require('./routes/userRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -21,6 +24,9 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+
 // --- Error Handling Middleware ---
 // Agar koi route match nahi hua (404)
 app.use(notFound);
@@ -29,9 +35,13 @@ app.use(errorHandler);
 
 const startServer = async () => {
   await connectDB();
+  await seedAdmin();
   app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
   });
 };
 
-startServer();
+startServer().catch((error) => {
+  console.error(`Server startup error: ${error.message}`);
+  process.exit(1);
+});
