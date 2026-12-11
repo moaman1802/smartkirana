@@ -8,6 +8,7 @@ import Categories from './pages/Categories';
 import Products from './pages/Products';
 import ProductForm from './pages/ProductForm';
 import LowStock from './pages/LowStock';
+import Customers from './pages/Customers';
 import Staff from './pages/Staff';
 
 function AppLayout() {
@@ -80,15 +81,7 @@ function AppRoutes() {
           />
           <Route path="products" element={<Products />} />
           <Route path="low-stock" element={<LowStock />} />
-          <Route
-            path="customers"
-            element={
-              <PlaceholderPage
-                title="Customers"
-                description="Customer records will be available here."
-              />
-            }
-          />
+          <Route path="customers" element={<Customers />} />
           <Route path="categories" element={<Categories />} />
 
           <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
