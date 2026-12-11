@@ -20,6 +20,10 @@ function Products() {
   const [refreshKey, setRefreshKey] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [deletingProductId, setDeletingProductId] = useState(null);
+  const [restockProduct, setRestockProduct] = useState(null);
+  const [restockQuantity, setRestockQuantity] = useState('');
+  const [isAddingStock, setIsAddingStock] = useState(false);
+  const [restockError, setRestockError] = useState('');
   const [productsError, setProductsError] = useState('');
   const [categoriesError, setCategoriesError] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
@@ -132,6 +136,50 @@ function Products() {
       setProductsError(getErrorMessage(error, 'Unable to delete product.'));
     } finally {
       setDeletingProductId(null);
+    }
+  };
+
+  const openRestockModal = (product) => {
+    setRestockProduct(product);
+    setRestockQuantity('');
+    setRestockError('');
+  };
+
+  const closeRestockModal = () => {
+    if (isAddingStock) {
+      return;
+    }
+
+    setRestockProduct(null);
+    setRestockQuantity('');
+    setRestockError('');
+  };
+
+  const handleAddStock = async (event) => {
+    event.preventDefault();
+
+    if (!restockProduct) {
+      return;
+    }
+
+    setIsAddingStock(true);
+    setRestockError('');
+
+    try {
+      const productId = restockProduct._id || restockProduct.id;
+      const response = await api.put(`/products/${productId}/stock`, {
+        type: 'add',
+        quantity: Number(restockQuantity),
+      });
+
+      setRestockProduct(null);
+      setRestockQuantity('');
+      setSuccessMessage(response.data?.message || 'Stock added successfully.');
+      setRefreshKey((currentKey) => currentKey + 1);
+    } catch (error) {
+      setRestockError(getErrorMessage(error, 'Unable to add stock.'));
+    } finally {
+      setIsAddingStock(false);
     }
   };
 
@@ -292,6 +340,18 @@ function Products() {
                         {isAdmin ? (
                           <div className="d-inline-flex flex-wrap justify-content-end gap-2">
                             <button
+                              className="btn btn-sm btn-outline-primary"
+                              type="button"
+                              onClick={() => openRestockModal(product)}
+                              disabled={isDeleting || isAddingStock}
+                            >
+                              <i
+                                className="bi bi-box-seam me-1"
+                                aria-hidden="true"
+                              />
+                              Add Stock
+                            </button>
+                            <button
                               className="btn btn-sm btn-outline-success"
                               type="button"
                               onClick={() =>
@@ -389,6 +449,109 @@ function Products() {
           </div>
         )}
       </section>
+
+      {restockProduct && (
+        <>
+          <div className="modal-backdrop fade show" />
+          <div
+            className="modal fade show d-block"
+            tabIndex="-1"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="restock-modal-title"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) {
+                closeRestockModal();
+              }
+            }}
+          >
+            <div className="modal-dialog modal-dialog-centered">
+              <div className="modal-content border-0 shadow rounded-4">
+                <div className="modal-header px-4 pt-4 border-0">
+                  <div>
+                    <h2
+                      className="modal-title h5 fw-bold"
+                      id="restock-modal-title"
+                    >
+                      Add stock
+                    </h2>
+                    <p className="text-secondary mb-0">
+                      {restockProduct.name}
+                    </p>
+                  </div>
+                  <button
+                    className="btn-close"
+                    type="button"
+                    aria-label="Close"
+                    onClick={closeRestockModal}
+                    disabled={isAddingStock}
+                  />
+                </div>
+
+                <form onSubmit={handleAddStock}>
+                  <div className="modal-body px-4">
+                    {restockError && (
+                      <div className="alert alert-danger" role="alert">
+                        {restockError}
+                      </div>
+                    )}
+
+                    <label
+                      className="form-label fw-semibold"
+                      htmlFor="restock-quantity"
+                    >
+                      Quantity to Add
+                    </label>
+                    <input
+                      className="form-control"
+                      id="restock-quantity"
+                      name="quantity"
+                      type="number"
+                      min="1"
+                      step="any"
+                      value={restockQuantity}
+                      onChange={(event) => {
+                        setRestockQuantity(event.target.value);
+                        setRestockError('');
+                      }}
+                      required
+                      disabled={isAddingStock}
+                    />
+                  </div>
+
+                  <div className="modal-footer px-4 pb-4 border-0">
+                    <button
+                      className="btn btn-outline-secondary"
+                      type="button"
+                      onClick={closeRestockModal}
+                      disabled={isAddingStock}
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      className="btn btn-success"
+                      type="submit"
+                      disabled={isAddingStock}
+                    >
+                      {isAddingStock ? (
+                        <>
+                          <span
+                            className="spinner-border spinner-border-sm me-2"
+                            aria-hidden="true"
+                          />
+                          Adding stock...
+                        </>
+                      ) : (
+                        'Add stock'
+                      )}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }

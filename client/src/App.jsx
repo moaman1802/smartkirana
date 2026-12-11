@@ -7,6 +7,7 @@ import Login from './pages/Login';
 import Categories from './pages/Categories';
 import Products from './pages/Products';
 import ProductForm from './pages/ProductForm';
+import LowStock from './pages/LowStock';
 import Staff from './pages/Staff';
 
 function AppLayout() {
@@ -78,6 +79,7 @@ function AppRoutes() {
             element={<Billing />}
           />
           <Route path="products" element={<Products />} />
+          <Route path="low-stock" element={<LowStock />} />
           <Route
             path="customers"
             element={

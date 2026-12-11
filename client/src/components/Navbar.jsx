@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 const sharedLinks = [
   { label: 'Billing', path: '/billing', icon: 'bi-receipt' },
   { label: 'Products', path: '/products', icon: 'bi-box-seam' },
+  { label: 'Low Stock', path: '/low-stock', icon: 'bi-exclamation-triangle' },
   { label: 'Categories', path: '/categories', icon: 'bi-tags' },
   { label: 'Customers', path: '/customers', icon: 'bi-people' },
 ];

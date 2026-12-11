@@ -123,6 +123,25 @@ const getProducts = async (req, res, next) => {
   }
 };
 
+const getLowStockProducts = async (req, res, next) => {
+  try {
+    const products = await Product.find({
+      isActive: true,
+      $expr: { $lte: ['$quantity', '$lowStockLimit'] },
+    })
+      .populate('category', 'name')
+      .sort({ quantity: 1 });
+
+    return res.status(200).json({
+      success: true,
+      message: 'Low stock products retrieved successfully',
+      data: products,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
 const createProduct = async (req, res, next) => {
   try {
     const {
@@ -421,10 +440,76 @@ const deleteProduct = async (req, res, next) => {
   }
 };
 
+// --- YE NAYA FUNCTION ADD KIYA GAYA HAI ---
+const updateStock = async (req, res, next) => {
+  try {
+    const { type, quantity } = req.body;
+    
+    if (type !== 'add' && type !== 'set') {
+      return res.status(400).json({ 
+        success: false, 
+        message: 'Invalid type. Use "add" or "set"', 
+        data: null 
+      });
+    }
+
+    if (typeof quantity !== 'number' || quantity <= 0) {
+      return res.status(400).json({ 
+        success: false, 
+        message: 'Quantity must be a number greater than 0', 
+        data: null 
+      });
+    }
+
+    const product = await Product.findById(req.params.id);
+
+    if (!product) {
+      return res.status(404).json({ 
+        success: false, 
+        message: 'Product not found', 
+        data: null 
+      });
+    }
+
+    if (type === 'add') {
+      product.quantity += quantity;
+    } else if (type === 'set') {
+      product.quantity = quantity;
+    }
+
+    if (product.quantity < 0) {
+      return res.status(400).json({ 
+        success: false, 
+        message: 'Final quantity cannot be negative', 
+        data: null 
+      });
+    }
+
+    await product.save();
+
+    res.status(200).json({ 
+      success: true, 
+      message: 'Stock updated successfully', 
+      data: product 
+    });
+  } catch (error) {
+    if (error.name === 'CastError') {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid product ID',
+        data: null,
+      });
+    }
+    return next(error);
+  }
+};
+
 module.exports = {
   getProducts,
+  getLowStockProducts,
   getProductById,
   createProduct,
   updateProduct,
   deleteProduct,
+  updateStock, // <-- Ye yahan add karna zaroori tha
 };
