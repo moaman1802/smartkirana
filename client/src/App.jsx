@@ -5,6 +5,8 @@ import ProtectedRoute from './components/ProtectedRoute';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Login from './pages/Login';
 import Categories from './pages/Categories';
+import Products from './pages/Products';
+import ProductForm from './pages/ProductForm';
 import Staff from './pages/Staff';
 
 function AppLayout() {
@@ -75,15 +77,7 @@ function AppRoutes() {
             path="billing"
             element={<Billing />}
           />
-          <Route
-            path="products"
-            element={
-              <PlaceholderPage
-                title="Products"
-                description="Product management will be available here."
-              />
-            }
-          />
+          <Route path="products" element={<Products />} />
           <Route
             path="customers"
             element={
@@ -96,6 +90,8 @@ function AppRoutes() {
           <Route path="categories" element={<Categories />} />
 
           <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
+            <Route path="products/add" element={<ProductForm />} />
+            <Route path="products/edit/:id" element={<ProductForm />} />
             <Route path="dashboard" element={<Dashboard />} />
             <Route
               path="reports"

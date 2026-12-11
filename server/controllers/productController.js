@@ -3,6 +3,39 @@ const Product = require('../models/Product');
 const isNonNegativeNumber = (value) =>
   typeof value === 'number' && Number.isFinite(value) && value >= 0;
 
+const getProductById = async (req, res, next) => {
+  try {
+    const product = await Product.findById(req.params.id).populate(
+      'category',
+      'name'
+    );
+
+    if (!product) {
+      return res.status(404).json({
+        success: false,
+        message: 'Product not found',
+        data: null,
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: 'Product retrieved successfully',
+      data: product,
+    });
+  } catch (error) {
+    if (error.name === 'CastError') {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid product ID',
+        data: null,
+      });
+    }
+
+    return next(error);
+  }
+};
+
 const getProducts = async (req, res, next) => {
   try {
     const pageValue = req.query.page;
@@ -390,6 +423,7 @@ const deleteProduct = async (req, res, next) => {
 
 module.exports = {
   getProducts,
+  getProductById,
   createProduct,
   updateProduct,
   deleteProduct,
