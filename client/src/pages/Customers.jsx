@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import api from '../api/axios';
 import { useAuth } from '../context/AuthContext';
 
@@ -255,7 +256,14 @@ function Customers() {
 
                   return (
                     <tr key={customerId}>
-                      <td className="fw-semibold text-dark">{customer.name}</td>
+                      <td className="fw-semibold">
+                        <Link
+                          className="text-decoration-none"
+                          to={`/customers/${customerId}`}
+                        >
+                          {customer.name}
+                        </Link>
+                      </td>
                       <td>{customer.phone}</td>
                       <td>
                         <span
