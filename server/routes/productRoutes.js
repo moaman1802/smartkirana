@@ -6,7 +6,7 @@ const {
   createProduct,
   updateProduct,
   deleteProduct,
-  updateStock, // <-- Ye missing tha
+  updateStock,
 } = require('../controllers/productController');
 const { protect, authorize } = require('../middleware/auth');
 
@@ -19,7 +19,6 @@ router.post('/', protect, authorize('admin'), createProduct);
 router.put('/:id', protect, authorize('admin'), updateProduct);
 router.delete('/:id', protect, authorize('admin'), deleteProduct);
 
-// <-- Ye route missing tha, isliye 404 aa raha tha
 router.put('/:id/stock', protect, authorize('admin'), updateStock);
 
 module.exports = router;

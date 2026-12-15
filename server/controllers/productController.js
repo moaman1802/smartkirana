@@ -440,7 +440,6 @@ const deleteProduct = async (req, res, next) => {
   }
 };
 
-// --- YE NAYA FUNCTION ADD KIYA GAYA HAI ---
 const updateStock = async (req, res, next) => {
   try {
     const { type, quantity } = req.body;

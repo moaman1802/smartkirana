@@ -4,7 +4,6 @@ const seedAdmin = async () => {
   const adminExists = await User.exists({ role: 'admin' });
 
   if (adminExists) {
-    console.log('Admin user already exists.');
     return;
   }
 
@@ -22,8 +21,6 @@ const seedAdmin = async () => {
     password: ADMIN_PASSWORD,
     role: 'admin',
   });
-
-  console.log('First admin user created.');
 };
 
 module.exports = seedAdmin;
