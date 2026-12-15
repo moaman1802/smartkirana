@@ -149,6 +149,38 @@ const getBills = async (req, res, next) => {
   }
 };
 
+const getBillById = async (req, res, next) => {
+  try {
+    const bill = await Bill.findById(req.params.id)
+      .populate('customer', 'name phone address')
+      .populate('createdBy', 'name');
+
+    if (!bill) {
+      return res.status(404).json({
+        success: false,
+        message: 'Bill not found',
+        data: null,
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: 'Bill retrieved successfully',
+      data: bill,
+    });
+  } catch (error) {
+    if (error.name === 'CastError') {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid bill ID',
+        data: null,
+      });
+    }
+
+    return next(error);
+  }
+};
+
 const createBill = async (req, res, next) => {
   try {
     const { customer, items, paymentMode } = req.body || {};
@@ -315,4 +347,4 @@ const createBill = async (req, res, next) => {
   }
 };
 
-module.exports = { createBill, getBills };
+module.exports = { createBill, getBills, getBillById };

@@ -252,7 +252,11 @@ function NewBill() {
         throw new Error(response.data?.message || 'Unable to save the bill.');
       }
 
-      navigate(bill?._id ? `/bills/${bill._id}` : '/bills');
+      if (!bill?._id) {
+        throw new Error('The server did not return the saved bill ID.');
+      }
+
+      navigate(`/bills/${bill._id}`);
     } catch (error) {
       setSaveError(getErrorMessage(error, 'Unable to save the bill.'));
     } finally {

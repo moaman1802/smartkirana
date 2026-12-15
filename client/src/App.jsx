@@ -13,6 +13,7 @@ import CustomerDetail from './pages/CustomerDetail';
 import Staff from './pages/Staff';
 import NewBill from './pages/NewBill';
 import Bills from './pages/Bills';
+import BillView from './pages/BillView';
 
 function AppLayout() {
   return (
@@ -71,6 +72,7 @@ function AppRoutes() {
           <Route index element={<RoleLanding />} />
           <Route path="billing" element={<NewBill />} />
           <Route path="bills" element={<Bills />} />
+          <Route path="bills/:id" element={<BillView />} />
           <Route path="products" element={<Products />} />
           <Route path="low-stock" element={<LowStock />} />
           <Route path="customers" element={<Customers />} />

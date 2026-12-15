@@ -5,12 +5,26 @@ import api from '../api/axios';
 const getErrorMessage = (error, fallback) =>
   error.response?.data?.message || error.message || fallback;
 
+const paymentBadges = {
+  cash: { className: 'bg-success', label: 'Cash' },
+  upi: { className: 'bg-info text-dark', label: 'UPI' },
+  udhaar: { className: 'bg-warning text-dark', label: 'Udhaar' },
+};
+
+const formatDate = (value) => {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? '—' : date.toLocaleDateString();
+};
+
 function CustomerDetail() {
   const { id } = useParams();
   const [customer, setCustomer] = useState(null);
+  const [bills, setBills] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isLoadingBills, setIsLoadingBills] = useState(true);
   const [isNotFound, setIsNotFound] = useState(false);
   const [pageError, setPageError] = useState('');
+  const [billsError, setBillsError] = useState('');
 
   useEffect(() => {
     let isCurrent = true;
@@ -49,6 +63,42 @@ function CustomerDetail() {
     };
 
     loadCustomer();
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [id]);
+
+  useEffect(() => {
+    let isCurrent = true;
+
+    const loadBills = async () => {
+      setIsLoadingBills(true);
+      setBillsError('');
+
+      try {
+        const response = await api.get(`/customers/${id}/bills`);
+        const billList = response.data?.data;
+
+        if (!Array.isArray(billList)) {
+          throw new Error('The server returned an invalid bills response.');
+        }
+
+        if (isCurrent) {
+          setBills(billList);
+        }
+      } catch (error) {
+        if (isCurrent) {
+          setBillsError(getErrorMessage(error, 'Unable to load bill history.'));
+        }
+      } finally {
+        if (isCurrent) {
+          setIsLoadingBills(false);
+        }
+      }
+    };
+
+    loadBills();
 
     return () => {
       isCurrent = false;
@@ -160,15 +210,80 @@ function CustomerDetail() {
                   <tr>
                     <th scope="col">Bill No</th>
                     <th scope="col">Date</th>
-                    <th scope="col">Amount</th>
+                    <th scope="col" className="text-end">
+                      Grand Total
+                    </th>
+                    <th scope="col">Payment Mode</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td className="text-center text-secondary py-4" colSpan="3">
-                      No bills found
-                    </td>
-                  </tr>
+                  {isLoadingBills ? (
+                    <tr>
+                      <td
+                        className="text-center text-secondary py-4"
+                        colSpan="4"
+                      >
+                        <span
+                          className="spinner-border spinner-border-sm me-2"
+                          aria-hidden="true"
+                        />
+                        Loading bills...
+                      </td>
+                    </tr>
+                  ) : billsError ? (
+                    <tr>
+                      <td className="text-center text-danger py-4" colSpan="4">
+                        {billsError}
+                      </td>
+                    </tr>
+                  ) : bills.length === 0 ? (
+                    <tr>
+                      <td
+                        className="text-center text-secondary py-4"
+                        colSpan="4"
+                      >
+                        No bills found
+                      </td>
+                    </tr>
+                  ) : (
+                    bills.map((bill) => {
+                      const payment = paymentBadges[bill.paymentMode] || {
+                        className: 'bg-secondary',
+                        label: bill.paymentMode || 'Unknown',
+                      };
+
+                      return (
+                        <tr key={bill._id}>
+                          <td>
+                            <Link
+                              className="fw-semibold text-success text-decoration-none"
+                              to={`/bills/${bill._id}`}
+                            >
+                              {bill.billNumber}
+                            </Link>
+                          </td>
+                          <td className="text-nowrap">
+                            {formatDate(bill.createdAt)}
+                          </td>
+                          <td className="text-end text-nowrap fw-semibold">
+                            ₹
+                            {Number(bill.grandTotal || 0).toLocaleString(
+                              'en-IN',
+                              {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2,
+                              }
+                            )}
+                          </td>
+                          <td>
+                            <span className={`badge ${payment.className}`}>
+                              {payment.label}
+                            </span>
+                          </td>
+                        </tr>
+                      );
+                    })
+                  )}
                 </tbody>
               </table>
             </div>

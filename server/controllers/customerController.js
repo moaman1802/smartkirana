@@ -1,4 +1,5 @@
 const Customer = require('../models/Customer');
+const Bill = require('../models/Bill');
 
 const getCustomers = async (req, res, next) => {
   try {
@@ -49,6 +50,40 @@ const getCustomerById = async (req, res, next) => {
       success: true,
       message: 'Customer retrieved successfully',
       data: customer,
+    });
+  } catch (error) {
+    if (error.name === 'CastError') {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid customer ID',
+        data: null,
+      });
+    }
+
+    return next(error);
+  }
+};
+
+const getCustomerBills = async (req, res, next) => {
+  try {
+    const customer = await Customer.findById(req.params.id);
+
+    if (!customer) {
+      return res.status(404).json({
+        success: false,
+        message: 'Customer not found',
+        data: null,
+      });
+    }
+
+    const bills = await Bill.find({ customer: customer._id }).sort({
+      createdAt: -1,
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: 'Customer bills retrieved successfully',
+      data: bills,
     });
   } catch (error) {
     if (error.name === 'CastError') {
@@ -200,6 +235,7 @@ const deleteCustomer = async (req, res, next) => {
 module.exports = {
   getCustomers,
   getCustomerById,
+  getCustomerBills,
   createCustomer,
   updateCustomer,
   deleteCustomer,
