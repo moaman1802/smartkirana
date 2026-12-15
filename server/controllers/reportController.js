@@ -143,7 +143,9 @@ const getDailyReport = async (req, res, next) => {
         $gte: dateRange.start,
         $lte: dateRange.end,
       },
-    }).sort({ createdAt: -1 });
+    })
+      .populate('customer', 'name phone')
+      .sort({ createdAt: -1 });
 
     const byPaymentMode = {
       cash: { count: 0, total: 0 },

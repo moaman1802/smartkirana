@@ -15,6 +15,7 @@ import NewBill from './pages/NewBill';
 import Bills from './pages/Bills';
 import BillView from './pages/BillView';
 import Dashboard from './pages/Dashboard';
+import Reports from './pages/Reports';
 
 function AppLayout() {
   return (
@@ -25,20 +26,6 @@ function AppLayout() {
           <Outlet />
         </div>
       </main>
-    </div>
-  );
-}
-
-function PlaceholderPage({ title, description }) {
-  return (
-    <div className="container mt-4">
-      <section className="custom-card p-4 p-md-5">
-        <p className="text-success text-uppercase small fw-semibold mb-2">
-          SmartKirana
-        </p>
-        <h1 className="h3 fw-bold text-dark">{title}</h1>
-        <p className="text-secondary mb-0">{description}</p>
-      </section>
     </div>
   );
 }
@@ -75,15 +62,7 @@ function AppRoutes() {
             <Route path="products/add" element={<ProductForm />} />
             <Route path="products/edit/:id" element={<ProductForm />} />
             <Route path="dashboard" element={<Dashboard />} />
-            <Route
-              path="reports"
-              element={
-                <PlaceholderPage
-                  title="Reports"
-                  description="Store reports will be available here."
-                />
-              }
-            />
+            <Route path="reports" element={<Reports />} />
             <Route path="staff" element={<Staff />} />
           </Route>
         </Route>
