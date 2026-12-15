@@ -3,6 +3,152 @@ const Bill = require('../models/Bill');
 const Customer = require('../models/Customer');
 const Product = require('../models/Product');
 
+const parseDateBoundary = (value, endOfDay = false) => {
+  if (value === undefined || value === '') {
+    return null;
+  }
+
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return false;
+  }
+
+  const date = new Date(
+    `${value}T${endOfDay ? '23:59:59.999' : '00:00:00.000'}Z`
+  );
+
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
+    return false;
+  }
+
+  return date;
+};
+
+const getBills = async (req, res, next) => {
+  try {
+    const fromDate = parseDateBoundary(req.query.from);
+    const toDate = parseDateBoundary(req.query.to, true);
+
+    if (fromDate === false || toDate === false) {
+      return res.status(400).json({
+        success: false,
+        message: 'From and to must be valid dates in YYYY-MM-DD format',
+        data: null,
+      });
+    }
+
+    if (fromDate && toDate && fromDate > toDate) {
+      return res.status(400).json({
+        success: false,
+        message: 'From date cannot be after to date',
+        data: null,
+      });
+    }
+
+    if (
+      req.query.billNumber !== undefined &&
+      typeof req.query.billNumber !== 'string'
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'Bill number search must be a string',
+        data: null,
+      });
+    }
+
+    const filter = {};
+    const createdAt = {};
+
+    if (fromDate) {
+      createdAt.$gte = fromDate;
+    }
+
+    if (toDate) {
+      createdAt.$lte = toDate;
+    }
+
+    if (Object.keys(createdAt).length > 0) {
+      filter.createdAt = createdAt;
+    }
+
+    const billNumber = req.query.billNumber?.trim();
+    if (billNumber) {
+      const escapedBillNumber = billNumber.replace(
+        /[.*+?^${}()|[\]\\]/g,
+        '\\$&'
+      );
+      filter.billNumber = { $regex: escapedBillNumber, $options: 'i' };
+    }
+
+    const customer = req.query.customer;
+    if (customer !== undefined && customer !== '') {
+      if (
+        typeof customer !== 'string' ||
+        !mongoose.Types.ObjectId.isValid(customer)
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: 'Customer must be a valid customer ID',
+          data: null,
+        });
+      }
+
+      filter.customer = customer;
+    }
+
+    const page =
+      req.query.page === undefined ? 1 : Number(req.query.page);
+    const limit =
+      req.query.limit === undefined ? 10 : Number(req.query.limit);
+
+    if (
+      (req.query.page !== undefined && typeof req.query.page !== 'string') ||
+      !Number.isSafeInteger(page) ||
+      page < 1
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'Page must be a positive integer',
+        data: null,
+      });
+    }
+
+    if (
+      (req.query.limit !== undefined && typeof req.query.limit !== 'string') ||
+      !Number.isSafeInteger(limit) ||
+      limit < 1
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'Limit must be a positive integer',
+        data: null,
+      });
+    }
+
+    const [bills, total] = await Promise.all([
+      Bill.find(filter)
+        .populate('customer', 'name phone')
+        .populate('createdBy', 'name')
+        .sort({ createdAt: -1 })
+        .skip((page - 1) * limit)
+        .limit(limit),
+      Bill.countDocuments(filter),
+    ]);
+
+    return res.status(200).json({
+      success: true,
+      message: 'Bills retrieved successfully',
+      data: {
+        bills,
+        total,
+        page,
+        pages: Math.ceil(total / limit),
+      },
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
 const createBill = async (req, res, next) => {
   try {
     const { customer, items, paymentMode } = req.body || {};
@@ -169,4 +315,4 @@ const createBill = async (req, res, next) => {
   }
 };
 
-module.exports = { createBill };
+module.exports = { createBill, getBills };

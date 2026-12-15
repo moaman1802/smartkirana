@@ -11,6 +11,8 @@ import LowStock from './pages/LowStock';
 import Customers from './pages/Customers';
 import CustomerDetail from './pages/CustomerDetail';
 import Staff from './pages/Staff';
+import NewBill from './pages/NewBill';
+import Bills from './pages/Bills';
 
 function AppLayout() {
   return (
@@ -48,15 +50,6 @@ function Dashboard() {
   );
 }
 
-function Billing() {
-  return (
-    <PlaceholderPage
-      title="Billing"
-      description="Create and manage store sales here."
-    />
-  );
-}
-
 function RoleLanding() {
   const { user } = useAuth();
 
@@ -76,10 +69,8 @@ function AppRoutes() {
       <Route element={<ProtectedRoute allowedRoles={['admin', 'staff']} />}>
         <Route element={<AppLayout />}>
           <Route index element={<RoleLanding />} />
-          <Route
-            path="billing"
-            element={<Billing />}
-          />
+          <Route path="billing" element={<NewBill />} />
+          <Route path="bills" element={<Bills />} />
           <Route path="products" element={<Products />} />
           <Route path="low-stock" element={<LowStock />} />
           <Route path="customers" element={<Customers />} />

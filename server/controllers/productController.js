@@ -511,5 +511,5 @@ module.exports = {
   createProduct,
   updateProduct,
   deleteProduct,
-  updateStock, // <-- Ye yahan add karna zaroori tha
+  updateStock,
 };
