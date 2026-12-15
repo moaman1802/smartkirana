@@ -230,7 +230,9 @@ function Categories() {
                     className="text-center text-secondary py-4"
                     colSpan={isAdmin ? 2 : 1}
                   >
-                    No categories found
+                    {errorMessage
+                      ? 'Unable to load categories.'
+                      : 'No categories found.'}
                   </td>
                 </tr>
               ) : (

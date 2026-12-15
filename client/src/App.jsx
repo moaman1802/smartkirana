@@ -16,6 +16,7 @@ import Bills from './pages/Bills';
 import BillView from './pages/BillView';
 import Dashboard from './pages/Dashboard';
 import Reports from './pages/Reports';
+import NotFound from './pages/NotFound';
 
 function AppLayout() {
   return (
@@ -68,7 +69,7 @@ function AppRoutes() {
         </Route>
       </Route>
 
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }

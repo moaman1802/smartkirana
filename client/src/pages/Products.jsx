@@ -302,6 +302,12 @@ function Products() {
                     Loading products...
                   </td>
                 </tr>
+              ) : productsError ? (
+                <tr>
+                  <td className="text-center text-secondary py-4" colSpan="6">
+                    Unable to load products.
+                  </td>
+                </tr>
               ) : products.length === 0 ? (
                 <tr>
                   <td className="text-center text-secondary py-4" colSpan="6">

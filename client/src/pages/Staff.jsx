@@ -205,6 +205,12 @@ function Staff() {
                     Loading users...
                   </td>
                 </tr>
+              ) : errorMessage && users.length === 0 ? (
+                <tr>
+                  <td className="text-center text-secondary py-4" colSpan="5">
+                    Unable to load users.
+                  </td>
+                </tr>
               ) : users.length === 0 ? (
                 <tr>
                   <td className="text-center text-secondary py-4" colSpan="5">

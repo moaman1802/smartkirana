@@ -28,6 +28,7 @@ function ProductForm() {
   const [pageError, setPageError] = useState('');
   const [categoriesError, setCategoriesError] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
+  const [isLoadingCategories, setIsLoadingCategories] = useState(true);
   const [isLoading, setIsLoading] = useState(Boolean(id));
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -60,6 +61,10 @@ function ProductForm() {
           setCategoriesError(
             getErrorMessage(error, 'Unable to load categories.')
           );
+        }
+      } finally {
+        if (isCurrent) {
+          setIsLoadingCategories(false);
         }
       }
     };
@@ -342,11 +347,18 @@ function ProductForm() {
                 value={formData.category}
                 onChange={handleChange}
                 required
+                disabled={isLoadingCategories || Boolean(categoriesError)}
                 aria-describedby={
                   errors.category ? 'product-category-error' : undefined
                 }
               >
-                <option value="">Select a category</option>
+                <option value="">
+                  {isLoadingCategories
+                    ? 'Loading categories...'
+                    : categoriesError
+                      ? 'Categories unavailable'
+                      : 'Select a category'}
+                </option>
                 {categories.map((category) => {
                   const categoryId = category._id || category.id;
                   return (
@@ -523,7 +535,12 @@ function ProductForm() {
             <button
               className="btn btn-success"
               type="submit"
-              disabled={isSubmitting || isSuccess}
+              disabled={
+                isLoadingCategories ||
+                Boolean(categoriesError) ||
+                isSubmitting ||
+                isSuccess
+              }
             >
               {isSubmitting ? (
                 <>

@@ -327,6 +327,10 @@ function NewBill() {
                   />
                   Loading products...
                 </p>
+              ) : productsError ? (
+                <p className="text-danger text-center py-4 mb-0">
+                  Unable to load products.
+                </p>
               ) : products.length === 0 ? (
                 <p className="text-secondary text-center py-4 mb-0">
                   No products found.
