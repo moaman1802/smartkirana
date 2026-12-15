@@ -14,6 +14,7 @@ import Staff from './pages/Staff';
 import NewBill from './pages/NewBill';
 import Bills from './pages/Bills';
 import BillView from './pages/BillView';
+import Dashboard from './pages/Dashboard';
 
 function AppLayout() {
   return (
@@ -39,15 +40,6 @@ function PlaceholderPage({ title, description }) {
         <p className="text-secondary mb-0">{description}</p>
       </section>
     </div>
-  );
-}
-
-function Dashboard() {
-  return (
-    <PlaceholderPage
-      title="Dashboard"
-      description="Your store overview will appear here."
-    />
   );
 }
 
