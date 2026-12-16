@@ -10,8 +10,15 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+html {
+  min-height: 100%;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
+  width: 100%;
   min-width: 320px;
   min-height: 100vh;
   background-color: #f4f6f9;
@@ -19,6 +26,7 @@ body {
 }
 
 #root {
+  width: 100%;
   min-height: 100vh;
 }
 

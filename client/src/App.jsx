@@ -16,6 +16,7 @@ import Bills from './pages/Bills';
 import BillView from './pages/BillView';
 import Dashboard from './pages/Dashboard';
 import Reports from './pages/Reports';
+import Profile from './pages/Profile';
 import NotFound from './pages/NotFound';
 
 function AppLayout() {
@@ -58,6 +59,7 @@ function AppRoutes() {
           <Route path="customers" element={<Customers />} />
           <Route path="customers/:id" element={<CustomerDetail />} />
           <Route path="categories" element={<Categories />} />
+          <Route path="profile" element={<Profile />} />
 
           <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
             <Route path="products/add" element={<ProductForm />} />

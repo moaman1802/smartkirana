@@ -75,6 +75,9 @@ const getDashboardStats = async (req, res, next) => {
       pendingUdhaarTotals,
       recentBills,
       lowStockProducts,
+      totalProducts,
+      totalCustomers,
+      totalBills,
     ] = await Promise.all([
       Bill.aggregate([
         {
@@ -104,6 +107,9 @@ const getDashboardStats = async (req, res, next) => {
         .sort({ createdAt: -1 })
         .limit(5),
       Product.find(lowStockFilter).sort({ quantity: 1 }).limit(5),
+      Product.countDocuments({ isActive: true }),
+      Customer.countDocuments({}),
+      Bill.countDocuments({}),
     ]);
 
     const todayStats = todayBillStats[0] || {};
@@ -119,6 +125,9 @@ const getDashboardStats = async (req, res, next) => {
         totalPendingUdhaar: pendingTotals.totalPendingUdhaar || 0,
         recentBills,
         lowStockProducts,
+        totalProducts,
+        totalCustomers,
+        totalBills,
       },
     });
   } catch (error) {

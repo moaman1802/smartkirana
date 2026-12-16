@@ -1,0 +1,146 @@
+.profile-page {
+  max-width: 62rem;
+}
+
+.profile-eyebrow {
+  color: #24744d;
+  letter-spacing: 0.11em;
+}
+
+.profile-card {
+  overflow: hidden;
+  border: 1px solid rgba(23, 75, 55, 0.07);
+  border-radius: 1rem;
+  box-shadow: 0 0.85rem 2.25rem rgba(31, 45, 61, 0.08);
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.profile-avatar {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 5rem;
+  height: 5rem;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid #e8f4e9;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0b3d2e, #14532d 58%, #334155);
+  color: #fff;
+  font-size: 1.55rem;
+  font-weight: 750;
+  letter-spacing: 0.03em;
+  box-shadow: 0 0.45rem 1rem rgba(11, 61, 46, 0.18);
+}
+
+.profile-header-details {
+  min-width: 0;
+}
+
+.profile-role-badge,
+.profile-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.73rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.profile-role--admin {
+  background: #e5f4e9;
+  color: #17653c;
+}
+
+.profile-role--staff {
+  background: #e8f1ff;
+  color: #2459a6;
+}
+
+.profile-status-badge {
+  background: #eef8f1;
+  color: #198754;
+}
+
+.profile-status-badge i {
+  font-size: 0.72rem;
+}
+
+.profile-divider {
+  height: 1px;
+  margin: 1.75rem 0 1.25rem;
+  background: #edf1ee;
+}
+
+.profile-details {
+  max-width: 46rem;
+}
+
+.profile-detail-row {
+  min-height: 3.5rem;
+  border-bottom: 1px solid #edf1ee;
+  padding: 0.75rem 0;
+}
+
+.profile-detail-row:last-child {
+  border-bottom: 0;
+}
+
+.profile-detail-label {
+  flex: 0 0 10rem;
+  color: #718078;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.profile-detail-value {
+  overflow-wrap: anywhere;
+  color: #263a30;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.profile-active-value {
+  color: #198754;
+}
+
+.profile-admin-note {
+  margin-top: 1.5rem;
+  border-radius: 0.75rem;
+  padding: 0.8rem 1rem;
+  background: #f5f8f6;
+}
+
+.profile-admin-note i {
+  color: #718078;
+}
+
+@media (max-width: 575.98px) {
+  .profile-header {
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .profile-avatar {
+    width: 3.75rem;
+    height: 3.75rem;
+    border-width: 3px;
+    font-size: 1.2rem;
+  }
+
+  .profile-detail-label {
+    flex-basis: 7rem;
+    font-size: 0.8rem;
+  }
+
+  .profile-detail-value {
+    font-size: 0.82rem;
+  }
+}
