@@ -476,7 +476,7 @@ function Reports() {
             {monthlyReport && !isLoading && !pageError && (
               <div className="row g-3 mb-4 reports-summary-row">
                 <div className="col-12 col-md-6">
-                  <div className="reports-summary-card reports-summary-card--primary h-100">
+                  <div className="reports-summary-card reports-summary-card--monthly h-100">
                     <div className="reports-summary-heading">
                       <span className="reports-summary-icon">
                         <i className="bi bi-calendar-month" aria-hidden="true" />

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import api from '../api/axios';
+import { useAuth } from '../context/AuthContext';
 
 const emptyForm = {
   name: '',
@@ -22,6 +23,7 @@ const requestUsers = async () => {
 };
 
 function Staff() {
+  const { user: currentUser } = useAuth();
   const [users, setUsers] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -190,7 +192,7 @@ function Staff() {
                 <th scope="col">Role</th>
                 <th scope="col">Status</th>
                 <th scope="col" className="text-end">
-                  Action
+                  Actions
                 </th>
               </tr>
             </thead>
@@ -222,6 +224,18 @@ function Staff() {
                   const userId = user._id || user.id;
                   const isActive = user.isActive !== false;
                   const isUpdating = updatingUserId === userId;
+                  const currentUserId = currentUser?._id || currentUser?.id;
+                  const isCurrentUser =
+                    Boolean(
+                      currentUserId &&
+                        String(currentUserId) === String(userId)
+                    ) ||
+                    Boolean(
+                      currentUser?.email &&
+                        user.email &&
+                        currentUser.email.toLowerCase() ===
+                          user.email.toLowerCase()
+                    );
 
                   return (
                     <tr key={userId}>
@@ -238,33 +252,41 @@ function Staff() {
                         </span>
                       </td>
                       <td className="text-end">
-                        <button
-                          className={`btn btn-sm ${
-                            isActive
-                              ? 'btn-outline-danger'
-                              : 'btn-outline-success'
-                          }`}
-                          type="button"
-                          disabled={isUpdating}
-                          onClick={() => handleToggleActive(user)}
-                        >
-                          {isUpdating ? (
-                            <span
-                              className="spinner-border spinner-border-sm"
-                              aria-label="Updating"
-                            />
-                          ) : (
-                            <>
-                              <i
-                                className={`bi ${
-                                  isActive ? 'bi-person-dash' : 'bi-person-check'
-                                } me-1`}
-                                aria-hidden="true"
+                        {isCurrentUser && isActive ? (
+                          <span className="badge rounded-pill bg-light text-secondary border">
+                            Current account
+                          </span>
+                        ) : (
+                          <button
+                            className={`btn btn-sm ${
+                              isActive
+                                ? 'btn-outline-danger'
+                                : 'btn-outline-success'
+                            }`}
+                            type="button"
+                            disabled={isUpdating}
+                            onClick={() => handleToggleActive(user)}
+                          >
+                            {isUpdating ? (
+                              <span
+                                className="spinner-border spinner-border-sm"
+                                aria-label="Updating"
                               />
-                              {isActive ? 'Deactivate' : 'Activate'}
-                            </>
-                          )}
-                        </button>
+                            ) : (
+                              <>
+                                <i
+                                  className={`bi ${
+                                    isActive
+                                      ? 'bi-person-dash'
+                                      : 'bi-person-check'
+                                  } me-1`}
+                                  aria-hidden="true"
+                                />
+                                {isActive ? 'Deactivate' : 'Activate'}
+                              </>
+                            )}
+                          </button>
+                        )}
                       </td>
                     </tr>
                   );

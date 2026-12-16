@@ -237,8 +237,8 @@ function Products() {
 
       <section className="custom-card p-3 p-md-4">
         <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
-          <h2 className="h5 fw-semibold text-dark mb-0">Product list</h2>
-          <span className="text-secondary small">
+          <h2 className="h6 fw-semibold text-dark mb-0">Products</h2>
+          <span className="text-secondary small products-list-count">
             {total} {total === 1 ? 'product' : 'products'}
           </span>
         </div>
@@ -335,7 +335,7 @@ function Products() {
                       </td>
                       <td>
                         <span
-                          className={`badge ${
+                          className={`badge rounded-pill ${
                             isLowStock ? 'bg-danger' : 'bg-success'
                           }`}
                         >
@@ -344,7 +344,7 @@ function Products() {
                       </td>
                       <td className="text-end">
                         {isAdmin ? (
-                          <div className="d-inline-flex flex-wrap justify-content-end gap-2">
+                          <div className="d-inline-flex flex-nowrap justify-content-end gap-1 text-nowrap">
                             <button
                               className="btn btn-sm btn-outline-primary"
                               type="button"

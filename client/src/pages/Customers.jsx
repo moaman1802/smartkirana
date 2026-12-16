@@ -251,7 +251,10 @@ function Customers() {
               ) : (
                 customers.map((customer) => {
                   const customerId = customer._id || customer.id;
-                  const hasPendingBalance = customer.balance > 0;
+                  const balance = Number(
+                    Number(customer.balance ?? 0).toFixed(2)
+                  );
+                  const hasPendingBalance = balance > 0;
                   const isDeleting = deletingCustomerId === customerId;
 
                   return (
@@ -267,12 +270,12 @@ function Customers() {
                       <td>{customer.phone}</td>
                       <td>
                         <span
-                          className={`badge ${
+                          className={`badge rounded-pill ${
                             hasPendingBalance ? 'bg-danger' : 'bg-success'
                           }`}
                         >
                           ₹
-                          {Number(customer.balance || 0).toLocaleString(
+                          {balance.toLocaleString(
                             'en-IN',
                             {
                               minimumFractionDigits: 2,
@@ -282,7 +285,7 @@ function Customers() {
                         </span>
                       </td>
                       <td className="text-end">
-                        <div className="d-inline-flex flex-wrap justify-content-end gap-2">
+                        <div className="d-inline-flex flex-nowrap justify-content-end gap-1 text-nowrap">
                           <button
                             className="btn btn-sm btn-outline-success"
                             type="button"

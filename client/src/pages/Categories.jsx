@@ -192,7 +192,7 @@ function Categories() {
 
       <section className="custom-card p-3 p-md-4">
         <div className="d-flex justify-content-between align-items-center mb-3">
-          <h2 className="h5 fw-semibold text-dark mb-0">Category list</h2>
+          <h2 className="h6 fw-semibold text-dark mb-0">Categories</h2>
           <span className="text-secondary small">
             {categories.length} {categories.length === 1 ? 'category' : 'categories'}
           </span>
@@ -245,7 +245,7 @@ function Categories() {
                       <td className="fw-semibold text-dark">{category.name}</td>
                       {isAdmin && (
                         <td className="text-end">
-                          <div className="d-inline-flex flex-wrap justify-content-end gap-2">
+                          <div className="d-inline-flex flex-nowrap justify-content-end gap-1 text-nowrap">
                             <button
                               className="btn btn-sm btn-outline-success"
                               type="button"

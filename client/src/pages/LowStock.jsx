@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import api from '../api/axios';
 import { useAuth } from '../context/AuthContext';
 
@@ -125,7 +126,23 @@ function LowStock() {
       )}
 
       <section className="custom-card p-3 p-md-4">
-        <div className="table-responsive">
+        {!isLoading && !pageError && products.length === 0 ? (
+          <div className="app-empty-state">
+            <span className="app-empty-state-icon" aria-hidden="true">
+              <i className="bi bi-check-lg" />
+            </span>
+            <h2 className="h6 fw-bold text-dark mb-1">
+              All shelves well-stocked
+            </h2>
+            <p className="small text-secondary mb-3">
+              Your active products are all above their low stock limits.
+            </p>
+            <Link className="btn btn-sm btn-outline-success" to="/products">
+              View Products
+            </Link>
+          </div>
+        ) : (
+          <div className="table-responsive">
           <table className="table table-hover align-middle mb-0">
             <thead>
               <tr>
@@ -153,12 +170,6 @@ function LowStock() {
                 <tr>
                   <td className="text-center text-secondary py-4" colSpan="5">
                     Unable to load low stock products.
-                  </td>
-                </tr>
-              ) : products.length === 0 ? (
-                <tr>
-                  <td className="text-center text-secondary py-4" colSpan="5">
-                    All products are sufficiently stocked!
                   </td>
                 </tr>
               ) : (
@@ -199,7 +210,8 @@ function LowStock() {
               )}
             </tbody>
           </table>
-        </div>
+          </div>
+        )}
       </section>
 
       {restockProduct && (

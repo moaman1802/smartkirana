@@ -1,6 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
+  --sk-forest-dark: #0b3d2e;
+  --sk-forest: #14532d;
+  --sk-slate: #334155;
+  --sk-wine: #7f1d1d;
+  --sk-bronze: #78350f;
+  --sk-border: #e2e9e4;
+  --sk-muted: #68776e;
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: #23332b;
   background-color: #f4f6f9;
@@ -35,4 +42,202 @@ body {
   border-radius: 1rem;
   background-color: #fff;
   box-shadow: 0 0.75rem 2rem rgba(31, 45, 61, 0.08);
+}
+
+.table-responsive {
+  overflow-x: auto;
+  border: 1px solid var(--sk-border);
+  border-radius: 0.85rem;
+  background-color: #fff;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive > .table {
+  margin-bottom: 0;
+}
+
+.table > :not(caption) > * > * {
+  padding: 0.72rem 0.8rem;
+}
+
+.table thead th {
+  border-bottom-color: var(--sk-border);
+  background-color: #f8fafc;
+  color: var(--sk-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table tbody td {
+  border-color: #edf1ee;
+  color: #35463c;
+}
+
+.table-hover > tbody > tr:hover > * {
+  --bs-table-bg-state: #f3f8f4;
+}
+
+.bill-customer-name {
+  display: block;
+  overflow: hidden;
+  max-width: 13rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bill-payment-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.payment-mode-badge--cash {
+  background-color: #e8f3eb;
+  color: #174b37;
+}
+
+.payment-mode-badge--upi {
+  background-color: #e9eef5;
+  color: #334155;
+}
+
+.payment-mode-badge--udhaar {
+  background-color: #f6eee5;
+  color: #78350f;
+}
+
+.payment-mode-badge--other {
+  background-color: #eef1ef;
+  color: #53615a;
+}
+
+.btn {
+  border-radius: 0.65rem;
+  font-weight: 550;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    color 140ms ease;
+}
+
+.btn-success,
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--sk-forest);
+  --bs-btn-border-color: var(--sk-forest);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--sk-forest-dark);
+  --bs-btn-hover-border-color: var(--sk-forest-dark);
+  --bs-btn-focus-shadow-rgb: 20, 83, 45;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--sk-forest-dark);
+  --bs-btn-active-border-color: var(--sk-forest-dark);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #7da18c;
+  --bs-btn-disabled-border-color: #7da18c;
+}
+
+.btn-outline-success,
+.btn-outline-primary {
+  --bs-btn-color: var(--sk-forest);
+  --bs-btn-border-color: #9ab8a4;
+  --bs-btn-hover-color: var(--sk-forest-dark);
+  --bs-btn-hover-bg: #edf6ef;
+  --bs-btn-hover-border-color: #7ca88b;
+  --bs-btn-focus-shadow-rgb: 20, 83, 45;
+  --bs-btn-active-color: var(--sk-forest-dark);
+  --bs-btn-active-bg: #e1efe4;
+  --bs-btn-active-border-color: #7ca88b;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: #526158;
+  --bs-btn-border-color: #cbd5cf;
+  --bs-btn-hover-color: #35463c;
+  --bs-btn-hover-bg: #f3f6f4;
+  --bs-btn-hover-border-color: #b7c4bb;
+  --bs-btn-active-color: #35463c;
+  --bs-btn-active-bg: #e9eeeb;
+  --bs-btn-active-border-color: #b7c4bb;
+}
+
+.btn-outline-danger {
+  --bs-btn-color: #a1434b;
+  --bs-btn-border-color: #d7aeb2;
+  --bs-btn-hover-color: #8e3039;
+  --bs-btn-hover-bg: #fff2f3;
+  --bs-btn-hover-border-color: #c98d94;
+  --bs-btn-focus-shadow-rgb: 161, 67, 75;
+  --bs-btn-active-color: #8e3039;
+  --bs-btn-active-bg: #fae7e9;
+  --bs-btn-active-border-color: #c98d94;
+}
+
+.form-control,
+.form-select {
+  min-height: 2.65rem;
+  border-color: #d8e1db;
+  border-radius: 0.7rem;
+  color: #263a30;
+  font-size: 0.9rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #79a88a;
+  box-shadow: 0 0 0 0.2rem rgba(20, 83, 45, 0.12);
+}
+
+.form-control-sm,
+.form-select-sm {
+  min-height: 2.2rem;
+  border-radius: 0.55rem;
+}
+
+.page-link {
+  border-color: #e1e8e3;
+  border-radius: 0.5rem;
+  color: var(--sk-forest);
+}
+
+.page-link:hover,
+.page-link:focus {
+  border-color: #c4d8ca;
+  background-color: #eef6f0;
+  color: var(--sk-forest-dark);
+}
+
+.page-item.active .page-link {
+  border-color: var(--sk-forest);
+  background-color: var(--sk-forest);
+  color: #fff;
+}
+
+.app-empty-state {
+  display: flex;
+  min-height: 15rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.app-empty-state-icon {
+  display: inline-flex;
+  width: 3.25rem;
+  height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.9rem;
+  border-radius: 50%;
+  background: #eaf5ee;
+  color: #198754;
+  font-size: 1.55rem;
+  box-shadow: 0 0 0 0.35rem rgba(25, 135, 84, 0.08);
 }

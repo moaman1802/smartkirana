@@ -17,9 +17,9 @@ const formatDateTime = (value) => {
 };
 
 const paymentBadges = {
-  cash: { className: 'bg-success', label: 'Cash' },
-  upi: { className: 'bg-info text-dark', label: 'UPI' },
-  udhaar: { className: 'bg-warning text-dark', label: 'Udhaar' },
+  cash: { className: 'payment-mode-badge--cash', label: 'Cash' },
+  upi: { className: 'payment-mode-badge--upi', label: 'UPI' },
+  udhaar: { className: 'payment-mode-badge--udhaar', label: 'Udhaar' },
 };
 
 function Bills() {
@@ -272,7 +272,7 @@ function Bills() {
                 bills.map((bill) => {
                   const billId = bill._id || bill.id;
                   const payment = paymentBadges[bill.paymentMode] || {
-                    className: 'bg-secondary',
+                    className: 'payment-mode-badge--other',
                     label: bill.paymentMode || 'Unknown',
                   };
 
@@ -290,12 +290,19 @@ function Bills() {
                       <td className="text-nowrap">
                         {formatDateTime(bill.createdAt)}
                       </td>
-                      <td>{bill.customer?.name || 'Walk-in'}</td>
+                      <td
+                        className="bill-customer-name"
+                        title={bill.customer?.name || 'Walk-in'}
+                      >
+                        {bill.customer?.name || 'Walk-in'}
+                      </td>
                       <td className="text-end text-nowrap fw-semibold">
                         {formatCurrency(bill.grandTotal)}
                       </td>
                       <td>
-                        <span className={`badge ${payment.className}`}>
+                        <span
+                          className={`badge rounded-pill bill-payment-badge ${payment.className}`}
+                        >
                           {payment.label}
                         </span>
                       </td>
